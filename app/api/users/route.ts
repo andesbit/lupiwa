@@ -25,8 +25,8 @@ export async function POST(request: Request) {
   //const db = client.db("admin");
   const db = client.db("lpdata");
 
-  //const result = await db.collection("usuarios").insertOne(body);
-  const result = await db.collection("users").insertOne(body);
+  //const result = await db.collection("users").insertOne(body);
+  const result = await db.collection("towa").insertOne(body);
 
   return NextResponse.json(result, { status: 201 });
 }

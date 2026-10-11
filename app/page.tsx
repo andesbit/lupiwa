@@ -1,6 +1,17 @@
 import Link from "next/link";
+import clientPromise from "@/lib/mongodb";
+import TextoEditor from "@/components/TextoEditor";
+import { ObjectId } from "mongodb";
+export const dynamic = "force-dynamic";
 
-export default function Home() {
+export default async function Home() {
+
+  const client = await clientPromise;
+  const db = client.db("lpdata");
+  //const doc = await db.collection("towa").findOne({ _id: "6acaf17a65e13c23ef1eb2ff" });
+//  const doc = await db.collection("towa").findOne({});
+  const doc = await db.collection("towa").findOne({ _id: new ObjectId("6acafe0d65e13c23ef1eb300") });
+
   return (
     <div className="flex flex-col gap-16 py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       {/* Hero Section */}
@@ -29,6 +40,13 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+        <section>
+            <main className="max-w-3xl mx-auto px-4 py-16">
+              <h1 className="text-3xl font-bold mb-6">Inicio</h1>
+              <TextoEditor inicial={doc?.a ?? ""} />
+            </main>
+        </section>
 
       {/* Servicios Section */}
       <section id="servicios" className="scroll-mt-24 py-12 border-t border-neutral-200 dark:border-neutral-800">
