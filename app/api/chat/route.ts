@@ -9,7 +9,7 @@ export async function POST(req: Request) {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      model: 'openrouter/auto', // cambia por el modelo que quieras
+      model: 'openrouter/free', // cambia por el modelo que quieras
       messages: [
         { role: 'system', content: 'Eres un asistente amable. Responde en español.' },
         ...messages,
