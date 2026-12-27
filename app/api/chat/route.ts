@@ -22,5 +22,6 @@ export async function POST(req: Request) {
     return Response.json({ error: 'Falló el agente' }, { status: 502 });
   }
 
-  const data = await res.json();
+    const data = await res.json();
   return Response.json({ reply: data.choices[0].message.content });
+}

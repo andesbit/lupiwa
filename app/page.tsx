@@ -58,7 +58,7 @@ export default async function Home() {
         <section>
             <main className="max-w-3xl mx-auto px-4 py-16">
               <h1 className="text-3xl font-bold mb-6">Lupiwa</h1>
-              <ChatBox inicial={doc?.a ?? ""} />
+              <ChatBox />
             </main>
         </section>
 
