@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mi Proyecto Next.js",
+  title: "Lupiwa",
   description: "Aplicación creada con Next.js y Tailwind CSS",
 };
 
